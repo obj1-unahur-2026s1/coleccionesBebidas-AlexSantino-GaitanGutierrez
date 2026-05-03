@@ -8,4 +8,51 @@ object terere {
 
 object cianuro {
   method rendimientoQueOtorga(dosisConsumida) = 0
+} 
+
+object licuadoDeFrutas {
+  const recipiente = []
+
+  method agregarIngrediente(ingrediente) = recipiente.add(ingrediente)
+  
+  method rendimientoQueOtorga(dosisConsumida) = (dosisConsumida * recipiente.sum({c => c.nutriente()})) / 1000
+}
+
+object coctel {
+  const recipiente = []
+
+  method agregarIngrediente(ingrediente) = recipiente.add(ingrediente)
+  
+  method rendimientoQueOtorga(dosisConsumida) = recipiente.fold(1, {acum, item => acum * item.rendimientoQueOtorga(dosisConsumida / self.cantidadDeIngredientes())})
+  
+  method cantidadDeIngredientes() {
+    return recipiente.size()
+  }
+}
+
+
+object aguaSaborizada {
+  var bebidaActual = terere
+  method cambiarSabor(nuevaBebida){
+    bebidaActual = nuevaBebida
+  }
+  method rendimientoQueOtorga(dosisConsumida) {
+    return 1 + bebidaActual.rendimientoQueOtorga(dosisConsumida * 0.25)
+  } 
+}
+
+object agua {
+  method rendimientoQueOtorga(dosisConsumida) = 1 
+}
+
+object hielo {
+  method rendimientoQueOtorga(dosisConsumida) = 0 
+}
+
+object pera {
+  method rendimientoQueOtorga(dosisConsumida) = 0.3
+}
+
+object leche {
+  method rendimientoQueOtorga(dosisConsumida) = 0.8
 }
